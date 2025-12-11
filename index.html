@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <title>Películas</title>
+</head>
+<body>
+    <header>
+        <h1>Peliculas disponibles en nuestra plataforma</h1>
+    </header>
+
+    <main class="peliculas">
+        <section class="tarjeta">
+            <img src="/img/poeticJusticeM.jpg" class="imagen1" alt="pelicula1-PJ">
+            <h2>Poetic Justice</h2>
+            <button class="descripcion">Descripción</button><br>
+            <p class="textoDescriptivo">Sigue a Justice, una joven poeta que emprende un viaje por carretera para sanar tras una pérdida dolorosa. En el camino conoce a Lucky, interpretado por Tupac Shakur, con quien desarrolla una conexión profunda entre tensiones y descubrimientos personales.</p>
+            <button class="favs">Añadir a lista de Favoritos</button>
+        </section>
+        <section class="tarjeta">
+            <img src="/img/Grownupsmovie-img.jpg" alt="pelicula2-GU">
+            <h2>Grown Ups</h2>
+            <button class="descripcion">Descripción</button><br>
+            <p class="textoDescriptivo">Cinco amigos de la infancia se reúnen décadas después para pasar un fin de semana junto a sus familias. Entre bromas, caos y momentos nostálgicos, el grupo —liderado por Adam Sandler— revive su amistad mientras aprende a disfrutar de lo simple.</p>
+            <button class="favs">Añadir a lista de Favoritos</button>
+        </section>
+        <section class="tarjeta">
+            <img src="/img/Straight_Outta_Compton_img.jpg" alt="pelicula3-SOC">
+            <h2>Straight Outta Compton</h2>
+            <button class="descripcion">Descripción</button><br>
+            <p class="textoDescriptivo">Relata el origen y explosivo ascenso de N.W.A., mostrando cómo sus miembros transformaron el rap contando la realidad de las calles. La película profundiza en sus conflictos internos, tensiones con la policía y el impacto cultural que dejaron en la música.</p>
+            <button class="favs">Añadir a lista de Favoritos</button>
+        </section>
+    </main>
+
+    <script>
+        $(".descripcion").click(function(){
+            const descripcion = $(this).siblings(".textoDescriptivo")
+            descripcion.slideToggle();
+
+            if($(this).text() === "Descripción"){
+                $(this).text("Ocultar Detalles");
+            }else{
+                $(this).text("Descripción");
+            }
+        });
+
+        $(".tarjeta").hover(function(){
+            $(this).css("opacity", "0.9")
+        },
+            function(){
+                $(this).css("opacity", "1.4")
+            });
+
+        $(".favs").click(function(){
+            let boton = $(this);
+            //cambiar a añadido
+            boton.text('Añadido a Favoritos ❤');
+
+            //se modifica el color
+            boton.css({
+                "background-color": "#3f6584a9",
+                "color": "grey"
+            });
+
+            //desactivado
+            boton.prop("disabled", true);
+
+            //mensaje emergente
+            let titulo = boton.siblings("h2").text();
+            alert("Has añadido: " + titulo);
+        });
+    </script>
+</body>
+</html>
